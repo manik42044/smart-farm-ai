@@ -1,0 +1,19 @@
+INDIA DISTRICT CROP DATASET (1997–2015)
+
+Dataset repository: https://github.com/priyanshupriyank04/india-district-crop-dataset
+Main CSV: data/final/india_district_crop_dataset_1997_2015.csv
+Licence stated by repository: CC BY 4.0 (data)
+
+This project downloads the approximately 23 MB CSV automatically on first launch
+into this folder. The dataset contains district/year/season crop labels plus
+district-average SoilGrids 0–30 cm and NASA POWER climate features.
+
+P and K are not supplied by this source and are not used by the district crop model.
+The separate Soil Fertility module continues to use P and K from soil_fertility.csv.
+
+The target is the historically dominant crop by sown area, not measured crop
+suitability or a guaranteed yield. Source coverage and limitations are documented
+in the repository README and in the project's README.md.
+
+Please attribute the repository, Government of India district crop statistics,
+ISRIC SoilGrids 2.0 and NASA POWER when sharing or presenting this dataset/model.

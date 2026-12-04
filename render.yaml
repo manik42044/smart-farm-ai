@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: smart-farm-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python download_crop_data.py && python download_data.py && python train.py && python -m unittest discover -s tests
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+    envVars:
+      - key: SMARTFARM_SESSION_STORAGE
+        value: "true"
+      - key: PYTHONUNBUFFERED
+        value: "1"

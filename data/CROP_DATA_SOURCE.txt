@@ -1,0 +1,9 @@
+NUTRIENT-BASED PERSONAL CROP RECOMMENDATION DATASET
+
+File: Crop_recommendation.csv (downloaded on first launch by download_crop_data.py)
+Expected records: 2,200; expected crop labels: 22; expected balance: 100 records per crop.
+Features: N, P, K, temperature, humidity, pH, rainfall. Target: label.
+Primary public mirror: https://github.com/PAIshanMadusha/crop-recommendation-model/tree/main/dataset
+The downloader checks a known benchmark observation and the full class balance. The trainer reports stratified cross-validation and held-out metrics and stores per-crop feature profiles for transparent personal shortlisting.
+
+Important limitations: the public CSV does not clearly define physical units for N, P and K or the rainfall aggregation period. The app does not assume those units or convert laboratory values automatically. Users must confirm compatibility with the benchmark scale. This is a reference crop-recommendation benchmark, not a local yield trial or geographically validated field-suitability dataset.
