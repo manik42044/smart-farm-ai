@@ -54,19 +54,27 @@ def load_dataset(kind):
     frame = frame.replace([np.inf, -np.inf], np.nan).dropna()
     frame = frame[frame["target"].ne("") & frame["target"].ne("nan")]
     return frame.drop_duplicates().reset_index(drop=True)
-
-
+    
 def _candidates():
     return {
         "Random Forest": RandomForestClassifier(
-            n_estimators=350, min_samples_leaf=2, class_weight="balanced_subsample",
-            random_state=42, n_jobs=-1),
+            n_estimators=350,
+            min_samples_leaf=2,
+            random_state=42,
+            n_jobs=1
+        ),
         "Extra Trees": ExtraTreesClassifier(
-            n_estimators=350, min_samples_leaf=2, class_weight="balanced",
-            random_state=42, n_jobs=-1),
+            n_estimators=350,
+            min_samples_leaf=2,
+            random_state=42,
+            n_jobs=1
+        ),
         "Logistic Regression": make_pipeline(
-            StandardScaler(), LogisticRegression(max_iter=3000, class_weight="balanced")),
+            StandardScaler(),
+            LogisticRegression(max_iter=3000)
+        ),
     }
+
 
 
 def _importance(model, features):
